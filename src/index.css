@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces — anodised panel metal */
+  --color-ink: #080d18;
+  --color-panel: #101827;
+  --color-card: #141f30;
+
+  /* Signal */
+  --color-signal: #36b9e9;
+  --color-frost: #a5d8e8;
+  --color-deep: #0e3a4c;
+  --color-amber: #e8a33d;
+
+  /* Ink */
+  --color-fg: #f5f7fa;
+  --color-muted: #9ca9b8;
+  --color-hair: rgba(255, 255, 255, 0.09);
+
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #080d18;
+    color: #f5f7fa;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #36b9e9;
+    color: #080d18;
+  }
+
+  :focus-visible {
+    outline: 2px solid #36b9e9;
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* --- Panel utilities (components layer so utilities can override) ---- */
+
+@layer components {
+.u-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.u-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+/* Faint blueprint grid used behind quiet sections */
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center;
+}
+
+/* Horizontal screen texture for the CTA band */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.028) 0px,
+    rgba(255, 255, 255, 0.028) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
